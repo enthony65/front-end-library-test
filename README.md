@@ -108,7 +108,7 @@ npm run cypress:open
 npm run cypress:run
 ```
 
-Quando algum spec falha, o Cypress grava vídeo e screenshot em `scripts/cypress/videos/` e `scripts/cypress/screenshots/` (ambos no `.gitignore`). Detalhes adicionais e dicas de troubleshooting (ex.: `ELECTRON_RUN_AS_NODE` no terminal integrado) em [`scripts/README.md`](./scripts/README.md).
+Quando algum spec falha, o Cypress grava vídeo e screenshot em `scripts/cypress/videos/` e `scripts/cypress/screenshots/` (ambos no `.gitignore`). Detalhes da organização dos specs em [`scripts/README.md`](./scripts/README.md).
 
 ## Diferenciais adotados
 
