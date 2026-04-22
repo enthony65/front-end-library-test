@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+
+# Cypress (specs em scripts/cypress — artefatos gerados)
+scripts/cypress/videos
+scripts/cypress/screenshots
+scripts/cypress/downloads
+
+# Colinha pessoal para apresentação (não versionar)
+HELPER.md
+
+# Editor directories and files
+.vscode
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
