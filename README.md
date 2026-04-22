@@ -2,15 +2,24 @@
 
 CRUD de **autores** e **livros** com [Ant Design](https://ant.design/), [Vite](https://vite.dev/), **TypeScript**, persistência no navegador (**IndexedDB** via [localForage](https://localforage.github.io/localForage/)) e datas com [Dayjs](https://day.js.org/).
 
+**Demo online**: <https://front-end-library-test1.vercel.app/> (deploy contínuo na Vercel a partir da branch `main`).
+
 O enunciado original está em [teste-frontend-contato-seguro-2026.md](./teste-frontend-contato-seguro-2026.md).
 
 ## Sumário
 
+- [Demo online](#demo-online)
 - [Como esse projeto foi feito?](#como-esse-projeto-foi-feito)
 - [Como subir o projeto](#como-subir-o-projeto)
 - [Como rodar os testes (Vitest e Cypress)](#como-rodar-os-testes-vitest-e-cypress)
 - [Diferenciais adotados](#diferenciais-adotados)
 - [Recursos extras de UX](#recursos-extras-de-ux)
+
+## Demo online
+
+O projeto está publicado em **<https://front-end-library-test1.vercel.app/>**, servido pela Vercel a partir da branch `main` deste repositório. Cada `git push` para `main` dispara um novo build automático.
+
+Como toda a persistência acontece no **IndexedDB do próprio navegador** (via `localForage`), cada pessoa que abrir o link tem a sua própria base local — autores e livros cadastrados ficam só no navegador de quem cadastrou, não há servidor por trás.
 
 ## Como esse projeto foi feito?
 
