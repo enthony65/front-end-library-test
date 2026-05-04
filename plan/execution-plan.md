@@ -1,6 +1,6 @@
 # Plano de execução
 
-Plano de trabalho para o desafio **Contato Seguro 2026**. A ordem segue o princípio *types-first* descrito na skill `falcoski-types-first` (em `.agents/skills/`): tipos definem o modelo, services encapsulam persistência e regras, helpers são puros, componentes reagem, páginas orquestram.
+Plano de trabalho para o desafio **Contato Seguro 2026**. A ordem segue o princípio *types-first* descrito na skill `types-first` (em `.agents/skills/`): tipos definem o modelo, services encapsulam persistência e regras, helpers são puros, componentes reagem, páginas orquestram.
 
 Cada fase tem **entregáveis** (o que deve existir ao final) e **critério de aceitação** (como validar que está pronto para seguir adiante).
 
@@ -202,4 +202,4 @@ Fechar o ciclo deixando o projeto pronto para avaliação.
 
 ## Referência conceitual
 
-Artigo que fundamenta o *types-first* adotado aqui: [Arquiteturas de software: evolução e boas práticas](https://leonardo-falcoski-blog.vercel.app/blog/3-arquiteturas-de-software-evolucao-e-boas-praticas).
+O *types-first* em camadas está documentado na skill em [`.agents/skills/types-first/SKILL.md`](../.agents/skills/types-first/SKILL.md).

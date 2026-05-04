@@ -23,14 +23,11 @@ Como toda a persistência acontece no **IndexedDB do próprio navegador** (via `
 
 ## Como esse projeto foi feito?
 
-Este projeto foi desenvolvido com o apoio de uma **skill que foi criada** especificamente para este teste: [`falcoski-types-first`](./.agents/skills/falcoski-types-first/SKILL.md). A skill **não é** um recurso do Cursor nem vem de terceiros — é um conjunto de instruções de arquitetura que criei para guiar a geração de código dentro do escopo deste desafio.
+Este projeto foi desenvolvido com o apoio de uma **skill que foi criada** especificamente para este teste: [`types-first`](./.agents/skills/types-first/SKILL.md). A skill **não é** um recurso do Cursor nem vem de terceiros — é um conjunto de instruções de arquitetura que criei para guiar a geração de código dentro do escopo deste desafio.
 
-Ela foi construída a partir de dois insumos:
+Ela foi construída a partir do **enunciado do teste** ([`teste-frontend-contato-seguro-2026.md`](./teste-frontend-contato-seguro-2026.md)), que define modelo de dados (autor, livro), funcionalidades e restrições (Vite, Ant Design, Dayjs, IndexedDB, sem meta-frameworks). A skill organiza o código numa abordagem *types-first*, com separação clara entre `types → services → helpers → components → pages`.
 
-1. O **enunciado do teste** ([`teste-frontend-contato-seguro-2026.md`](./teste-frontend-contato-seguro-2026.md)), que define modelo de dados (autor, livro), funcionalidades e restrições (Vite, Ant Design, Dayjs, IndexedDB, sem meta-frameworks).
-2. O artigo **["Arquiteturas de software: evolução e boas práticas"](https://leonardo-falcoski-blog.vercel.app/blog/3-arquiteturas-de-software-evolucao-e-boas-praticas)**, que propõe uma abordagem *types-first* com separação clara entre `types → services → helpers → components → pages`.
-
-Na prática, a skill traduz os princípios do artigo para o escopo deste teste (sem API REST, persistência via `localForage`), fixa a estrutura de pastas em `src/` e define a ordem de trabalho: **tipos primeiro**, depois serviços, helpers, componentes e por fim páginas. O arquivo fica em [`.agents/skills/`](./.agents/skills/) seguindo a convenção de *agent skills* — ou seja, é uma instrução pensada para ser lida por um agente de IA (foi assim que o projeto foi construído), não um módulo de código executado em runtime.
+Na prática, a skill fixa a estrutura de pastas em `src/` e a ordem de trabalho: **tipos primeiro**, depois serviços, helpers, componentes e por fim páginas (sem API REST; persistência via `localForage`). O arquivo fica em [`.agents/skills/`](./.agents/skills/) seguindo a convenção de *agent skills* — ou seja, é uma instrução pensada para ser lida por um agente de IA (foi assim que o projeto foi construído), não um módulo de código executado em runtime.
 
 ## Como subir o projeto
 
@@ -114,7 +111,7 @@ Quando algum spec falha, o Cypress grava vídeo e screenshot em `scripts/cypress
 
 Dos diferenciais listados no enunciado, o projeto implementa:
 
-- **TypeScript** — base do projeto. Seguindo o artigo que inspirou a skill, os tipos são a **primeira camada** (`src/types/*.ts`) e guiam services, helpers e UI.
+- **TypeScript** — base do projeto. Na abordagem *types-first* da skill, os tipos são a **primeira camada** (`src/types/*.ts`) e guiam services, helpers e UI.
 - **Vitest** — testes unitários de helpers e serviços (`src/**/*.test.ts`).
 - **Cypress** — testes end-to-end cobrindo os fluxos principais de CRUD de autor e livro.
 - **Arquitetura em camadas** — `types / services / helpers / components / pages`.

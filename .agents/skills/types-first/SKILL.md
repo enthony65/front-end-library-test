@@ -1,9 +1,8 @@
 ---
-name: falcoski-types-first
+name: types-first
 description: >-
   Applies layered front-end architecture (domain awareness, separation of types,
-  services, helpers, components, pages) aligned with Leonardo Falcoski’s article
-  on software architecture evolution and types-first front-end. Adapted for the
+  services, helpers, components, pages) with a types-first workflow. Adapted for the
   Contato Seguro challenge: Vite, React, Ant Design, Dayjs, IndexedDB via
   localForage, no meta-frameworks. Use when implementing or refactoring
   contato-seguro-test (authors, books, CRUD, persistence, UI).
@@ -11,18 +10,18 @@ description: >-
 
 # Arquitetura
 
-Referência conceitual: [Arquiteturas de software: evolução e boas práticas](https://leonardo-falcoski-blog.vercel.app/blog/3-arquiteturas-de-software-evolucao-e-boas-praticas) (Leonardo Falcoski).
+Abordagem **types-first** em camadas, descrita nesta skill e adaptada ao escopo do desafio.
 
-## Princípios (do artigo, adaptados)
+## Princípios (adaptados)
 
 - Arquitetura **não é receita fixa**: escolher camadas que façam sentido para o **tamanho do desafio** e evoluir se a complexidade crescer.
 - **Domínio**: neste teste há dois domínios de negócio claros — **Autor** e **Livro** (com relação `livro.author_id → autor.id`).
 - **Regra de ouro**: separar responsabilidades — UI reage; **serviços** orquestram persistência e regras; **helpers** são puros; **tipos** documentam o modelo.
-- **Sem copiar cegamente**: não introduzir Repository hexagonal, Turborepo, TanStack Query etc. só porque o artigo menciona — só se o teste exigir ou o código pedir.
+- **Sem copiar cegamente**: não introduzir Repository hexagonal, Turborepo, TanStack Query etc. por hype — só se o teste exigir ou o código pedir.
 
-## Mapeamento: back-end do artigo → este projeto
+## Mapeamento: camadas típicas de back-end → este projeto
 
-| Ideia do artigo | Neste projeto (sem API REST) |
+| Ideia comum em APIs | Neste projeto (sem API REST) |
 |-----------------|------------------------------|
 | Model / dados   | Objetos plain armazenados no **IndexedDB** via **localForage** |
 | Repository / DAO | Opcional: se as queries ficarem pesadas, extrair; senão, **service** + funções privadas no mesmo módulo |
@@ -32,7 +31,7 @@ Referência conceitual: [Arquiteturas de software: evolução e boas práticas](
 
 ## Estrutura de pastas recomendada (types-first, TypeScript)
 
-Alinhar ao artigo: **interfaces e tipos** em `.ts`; UI em `.tsx`; serviços/helpers sem JSX em `.ts`.
+**Interfaces e tipos** em `.ts`; UI em `.tsx`; serviços/helpers sem JSX em `.ts`.
 
 ```text
 src/
@@ -61,11 +60,11 @@ src/
 
 - **types/** — formatos de entidade e, se útil, payloads de persistência (não precisa espelhar “contracts” HTTP; não há API).
 - **services/** — leitura/gravação no `localForage`, geração de `id`, validações de negócio. **Proibido:** `react`, hooks, Ant Design.
-- **helpers/** — funções puras: formatar, resolver nome do autor a partir da lista, montar colunas derivadas, etc. **Proibido:** `react` salvo exceção raríssima (artigo: quase nunca).
+- **helpers/** — funções puras: formatar, resolver nome do autor a partir da lista, montar colunas derivadas, etc. **Proibido:** `react` salvo exceção raríssima (na prática: quase nunca).
 - **components/** — formulários, modais, tabelas; **Ant Design** e React aqui.
 - **pages/** — compõe componentes; estado de lista/recarregar após mutação.
 
-## Ordem de trabalho (fluxo do artigo, simplificado)
+## Ordem de trabalho (fluxo simplificado)
 
 1. **Tipos (`types/*.ts`)** — campos do enunciado: livro (`id`, `name`, `author_id`, `pages?`, `coverDataUrl?`); autor (`id`, `name`, `email?`).
 2. **Service** — `list`, `getById`, `create`, `delete` (e `update` se necessário) por entidade, persistindo arrays ou mapas no `localForage`.
@@ -79,7 +78,7 @@ src/
 - **Relação autor–livro**: ao deletar autor, **bloquear** se existir livro com `author_id` correspondente (comportamento claro para o usuário), salvo decisão documentada em contrário.
 - **IDs**: gerar com um helper simples (ex.: `Date.now()` + `Math.random()` em base36) em `src/helpers/id.helpers.ts`. Evitar acoplar as entidades a APIs que exigem contexto seguro.
 - **Componentes**: tabela para listar; **modal** para criar e ver detalhe; **confirmação** para excluir — conforme `teste-frontend-contato-seguro-2026.md`.
-- **Evolução de camadas** (artigo): começar com Page → Service → storage. Se um service passar de ~200 linhas ou misturar muitas queries, extrair funções de acesso a dados para um módulo estilo repository.
+- **Evolução de camadas**: começar com Page → Service → storage. Se um service passar de ~200 linhas ou misturar muitas queries, extrair funções de acesso a dados para um módulo estilo repository.
 
 ## O que evitar neste escopo
 
@@ -89,4 +88,4 @@ src/
 
 ## Benefício para avaliação
 
-Código alinhado ao artigo mostra **domínio** (autor/livro), **separação types → service → helper → UI** e decisões proporcionais ao tamanho do MVP — coerente com a tese do texto: *básico bem feito* e arquitetura que **faz sentido no contexto**.
+Código alinhado a estas camadas mostra **domínio** (autor/livro), **separação types → service → helper → UI** e decisões proporcionais ao tamanho do MVP — *básico bem feito* e arquitetura que **faz sentido no contexto**.
